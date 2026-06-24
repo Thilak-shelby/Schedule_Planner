@@ -11,26 +11,16 @@ restaurant-scheduler/
 └── backend/
 ```
 
-## Dependency Manager
-
-This repository uses `pnpm` workspaces.
-
 ## Development
 
-Install workspace dependencies:
+Install dependencies:
 
 ```bash
-pnpm install
+npm install
 ```
 
-Start the frontend:
+Run tests:
 
 ```bash
-pnpm --filter frontend dev
-```
-
-Start the backend:
-
-```bash
-pnpm --filter backend start:dev
+npm test
 ```
