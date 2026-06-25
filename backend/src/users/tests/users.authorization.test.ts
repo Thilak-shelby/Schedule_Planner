@@ -28,26 +28,38 @@ describe('Users authorization', () => {
   });
 
   it('denies MANAGER attempting to create MANAGER with 403 ACCESS_DENIED', () => {
-    expect(() => guard.canActivate(createContext(managerHandler, 'MANAGER'))).toThrowError(
-      expect.objectContaining<AppException>({
-        code: 'ACCESS_DENIED',
-      }),
-    );
+    try {
+      guard.canActivate(createContext(managerHandler, 'MANAGER'));
+    } catch (error) {
+      expect(error).toBeInstanceOf(AppException);
+      expect((error as AppException).code).toBe('ACCESS_DENIED');
+      return;
+    }
+
+    throw new Error('Expected ACCESS_DENIED');
   });
 
   it('denies EMPLOYEE attempting to create MANAGER with 403 ACCESS_DENIED', () => {
-    expect(() => guard.canActivate(createContext(managerHandler, 'EMPLOYEE'))).toThrowError(
-      expect.objectContaining<AppException>({
-        code: 'ACCESS_DENIED',
-      }),
-    );
+    try {
+      guard.canActivate(createContext(managerHandler, 'EMPLOYEE'));
+    } catch (error) {
+      expect(error).toBeInstanceOf(AppException);
+      expect((error as AppException).code).toBe('ACCESS_DENIED');
+      return;
+    }
+
+    throw new Error('Expected ACCESS_DENIED');
   });
 
   it('denies EMPLOYEE attempting to create EMPLOYEE with 403 ACCESS_DENIED', () => {
-    expect(() => guard.canActivate(createContext(employeeHandler, 'EMPLOYEE'))).toThrowError(
-      expect.objectContaining<AppException>({
-        code: 'ACCESS_DENIED',
-      }),
-    );
+    try {
+      guard.canActivate(createContext(employeeHandler, 'EMPLOYEE'));
+    } catch (error) {
+      expect(error).toBeInstanceOf(AppException);
+      expect((error as AppException).code).toBe('ACCESS_DENIED');
+      return;
+    }
+
+    throw new Error('Expected ACCESS_DENIED');
   });
 });

@@ -1,6 +1,7 @@
 import type { ExecutionContext } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { describe, expect, it } from 'vitest';
+import { AvailabilityService } from '../../availability/availability.service';
 import { AppException } from '../../shared/exceptions/app.exception';
 import { RolesGuard } from '../../auth/guards/roles.guard';
 import { EmployeesController } from '../employees.controller';
@@ -20,7 +21,10 @@ function createContext(handler: Function, systemRole?: 'ADMIN' | 'MANAGER' | 'EM
 
 describe('Employees authorization', () => {
   const guard = new RolesGuard(new Reflector());
-  const controller = new EmployeesController({} as EmployeesService);
+  const controller = new EmployeesController(
+    {} as EmployeesService,
+    {} as AvailabilityService,
+  );
 
   it('EMPLOYEE cannot create employee profile', () => {
     try {
